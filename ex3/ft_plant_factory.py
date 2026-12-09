@@ -1,5 +1,5 @@
 class plants:
-    def __init__(self, name, Height, Age):
+    def __init__(self, name, Height, Age) -> None:
         self.name = name
         self.Height = Height
         self.Age = Age

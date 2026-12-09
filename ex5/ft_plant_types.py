@@ -53,11 +53,11 @@ class Flower(Plant):
         self._color = color
         self._hasbloom = False
 
-    def bloom(self):
+    def bloom(self) -> None:
         self._hasbloom = True
         print(f"The {self._name} has bloomed succesfully.")
 
-    def show(self):
+    def show(self) -> None:
         super().show()
         print(f"Color: {self._color}")
         if (self._hasbloom):
@@ -76,13 +76,13 @@ class Tree(Plant):
         self._trunk_diameter = trunk_diameter
         self._producing_shade = False
 
-    def produce_shade(self):
+    def produce_shade(self) -> None:
         self._producing_shade = True
         print(
             f"The {self._name} is now producing shade of "
             f"{self._height:.1f}cm long and {self._trunk_diameter}cm wide.")
 
-    def show(self):
+    def show(self) -> None:
         super().show()
         print(f"Trunk diameter: {self._trunk_diameter}cm")
 
@@ -93,12 +93,12 @@ class Vegetable(Plant):
             height: float,
             age: int,
             harvest_season: str,
-            nutritional_value: int):
+            nutritional_value: int) -> None:
         super().__init__(name=name, height=height, age=age)
         self._harvest_season = harvest_season
         self._nutritional_value = nutritional_value
 
-    def show(self):
+    def show(self) -> None:
         super().show()
         print(f"Harvest season: {self._harvest_season}")
         print(f"Nutritional value: {self._nutritional_value}")

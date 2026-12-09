@@ -1,6 +1,6 @@
 class Plant:
     class Stats:
-        def __init__(self):
+        def __init__(self) -> None:
             self._growcount = 0
             self._showcount = 0
             self._agecount = 0
@@ -29,7 +29,7 @@ class Plant:
             self._age = age
 
     @classmethod
-    def create_anonymous(cls):
+    def create_anonymous(cls) -> "Plant":
         return cls("Unknown plant", 0, 0)
 
     @staticmethod
@@ -74,9 +74,11 @@ class Plant:
         self._stats.addshow()
 
     def getstats(self) -> str:
-        return (f"Stats: {self._stats._growcount} grow, "
-                f"{self._stats._agecount} age, "
-                f"{self._stats._showcount} show")
+        return (
+            f"Stats: {self._stats._growcount} grow, "
+            f"{self._stats._agecount} age, "
+            f"{self._stats._showcount} show"
+        )
 
 
 class Flower(Plant):
@@ -85,13 +87,13 @@ class Flower(Plant):
         self._color = color
         self._hasbloom = False
 
-    def bloom(self):
+    def bloom(self) -> None:
         self._hasbloom = True
 
-    def show(self):
+    def show(self) -> None:
         super().show()
         print(f"Color: {self._color}")
-        if (self._hasbloom):
+        if self._hasbloom:
             print(f"{self._name} is blooming beautifully!")
         else:
             print(f"{self._name} has not bloomed yet.")
@@ -99,7 +101,7 @@ class Flower(Plant):
 
 class Tree(Plant):
     class Stats(Plant.Stats):
-        def __init__(self):
+        def __init__(self) -> None:
             super().__init__()
             self._shadecount = 0
 
@@ -110,70 +112,67 @@ class Tree(Plant):
             return self._shadecount
 
     def __init__(
-            self, name: str,
-            height: float,
-            age: int,
-            trunk_diameter: int) -> None:
+        self, name: str, height: float, age: int, trunk_diameter: int
+    ) -> None:
         super().__init__(name=name, height=height, age=age)
         self._trunk_diameter = trunk_diameter
         self._producing_shade = False
 
-    def produce_shade(self):
+    def produce_shade(self) -> None:
         self._producing_shade = True
         print(
             f"The {self._name} is now producing shade of "
-            f"{self._height:.1f}cm long and {self._trunk_diameter}cm wide.")
+            f"{self._height:.1f}cm long and {self._trunk_diameter}cm wide."
+        )
 
-    def show(self):
+    def show(self) -> None:
         super().show()
         print(f"Trunk diameter: {self._trunk_diameter}cm")
 
-    def getstats(self):
-        return super().getstats() + f"\n{self._stats._shadecount} shade"
+    def getstats(self) -> str:
+        return super().getstats() + f"\n{self.Stats._shadecount} shade"
 
 
 class Vegetable(Plant):
     def __init__(
-            self, name: str,
-            height: float,
-            age: int,
-            harvest_season: str,
-            nutritional_value: int):
+        self,
+        name: str,
+        height: float,
+        age: int,
+        harvest_season: str,
+        nutritional_value: int,
+    ) -> None:
         super().__init__(name=name, height=height, age=age)
         self._harvest_season = harvest_season
         self._nutritional_value = nutritional_value
 
-    def show(self):
+    def show(self) -> None:
         super().show()
         print(f"Harvest season: {self._harvest_season}")
         print(f"Nutritional value: {self._nutritional_value}")
 
 
 class Seed(Flower):
-    def __init__(self,
-                 name: str,
-                 height: float,
-                 age: int,
-                 color: str,
-                 seeds: int
-                 ) -> None:
+    def __init__(
+        self, name: str, height: float, age: int, color: str, seeds: int
+    ) -> None:
         super().__init__(name=name, height=height, age=age, color=color)
         self._seeds = 0
         self._seedstoadd = seeds
 
-    def addseeds(self):
+    def addseeds(self) -> None:
         self._seeds = self._seedstoadd
 
-    def show(self):
+    def show(self) -> None:
         super().show()
         print(f"Seeds: {self._seeds}")
 
-    def bloom(self):
+    def bloom(self) -> None:
         super().bloom()
         self.addseeds()
 
 
-def showstats(plant: Plant):
+def showstats(plant: Plant) -> None:
     print(f"{plant.getstats()}")
 
 
