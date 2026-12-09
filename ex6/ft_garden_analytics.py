@@ -130,7 +130,7 @@ class Tree(Plant):
         print(f"Trunk diameter: {self._trunk_diameter}cm")
 
     def getstats(self) -> str:
-        return super().getstats() + f"\n{self.Stats._shadecount} shade"
+        return super().getstats() + f"\n{self._stats._shadecount} shade"
 
 
 class Vegetable(Plant):
