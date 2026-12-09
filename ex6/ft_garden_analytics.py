@@ -117,9 +117,11 @@ class Tree(Plant):
         super().__init__(name=name, height=height, age=age)
         self._trunk_diameter = trunk_diameter
         self._producing_shade = False
+        self._stats: Tree.Stats = self.Stats()
 
     def produce_shade(self) -> None:
         self._producing_shade = True
+        self._stats.addshade()
         print(
             f"The {self._name} is now producing shade of "
             f"{self._height:.1f}cm long and {self._trunk_diameter}cm wide."
@@ -130,7 +132,7 @@ class Tree(Plant):
         print(f"Trunk diameter: {self._trunk_diameter}cm")
 
     def getstats(self) -> str:
-        return super().getstats() + f"\n{self._stats._shadecount} shade"
+        return super().getstats() + f"\n{self._stats.getstatsshade()} shade"
 
 
 class Vegetable(Plant):
